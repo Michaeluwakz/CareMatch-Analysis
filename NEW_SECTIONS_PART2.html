@@ -1,0 +1,162 @@
+<!-- POLICY SIMULATOR SECTION -->
+<section id="simulator">
+    <h2>🎮 Interactive Policy Simulator: Debt Renegotiation Calculator</h2>
+
+    <p style="font-size: 1.1rem; line-height: 2; margin-bottom: 2rem;">
+        This interactive tool allows policymakers (and hackathon judges) to model different scenarios
+        of CareMatch AI adoption combined with fiscal policy changes. <strong>See real-time how digital
+            health investment creates fiscal space for debt renegotiation.</strong>
+    </p>
+
+    <div
+        style="background: linear-gradient(135deg, #e8f4f8 0%, #f0fafb 100%); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h3 style="margin-top: 0;">Adjust Parameters:</h3>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                CareMatch AI Adoption Rate: <span id="adoptionValue" style="color: var(--primary);">50%</span>
+            </label>
+            <input type="range" id="adoptionSlider" min="10" max="100" value="50" step="5"
+                style="width: 100%; height: 8px; border-radius: 5px; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                Government Health Budget Increase: <span id="budgetValue" style="color: var(--primary);">0%</span>
+            </label>
+            <input type="range" id="budgetSlider" min="0" max="10" value="0" step="0.5"
+                style="width: 100%; height: 8px; border-radius: 5px; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                Debt Service Reduction (via renegotiation): <span id="debtValue"
+                    style="color: var(--primary);">0%</span>
+            </label>
+            <input type="range" id="debtSlider" min="0" max="30" value="0" step="2"
+                style="width: 100%; height: 8px; border-radius: 5px; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">
+                Implementation Timeline: <span id="timelineValue" style="color: var(--primary);">5 years</span>
+            </label>
+            <input type="range" id="timelineSlider" min="1" max="10" value="5" step="1"
+                style="width: 100%; height: 8px; border-radius: 5px; outline: none;">
+        </div>
+
+        <button onclick="calculateImpact()" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+            🧮 Calculate Impact
+        </button>
+    </div>
+
+    <div id="simulatorResults" style="display: none;">
+        <h3>📊 Projected Outcomes:</h3>
+
+        <div class="recommendation-grid">
+            <div class="recommendation-card" style="background: linear-gradient(135deg, #e8f8f0 0%, #f0fbf8 100%);">
+                <h4>💰 Financial Impact</h4>
+                <div class="key-metric" style="background: var(--success);">
+                    <span class="metric-value" id="savingsResult">$0M</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Annual Efficiency Savings</div>
+                </div>
+                <div class="key-metric" style="background: var(--primary); margin-top: 1rem;">
+                    <span class="metric-value" id="cumulativeResult">$0B</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Cumulative Savings</div>
+                </div>
+            </div>
+
+            <div class="recommendation-card" style="background: linear-gradient(135deg, #fffbea 0%, #fff8f0 100%);">
+                <h4>🏥 Health Impact</h4>
+                <div class="key-metric" style="background: var(--accent);">
+                    <span class="metric-value" id="catastrophicResult">0%</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Reduction in Catastrophic HE</div>
+                </div>
+                <div class="key-metric" style="background: var(--warning); margin-top: 1rem;">
+                    <span class="metric-value" id="householdsResult">0M</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Households Protected</div>
+                </div>
+            </div>
+
+            <div class="recommendation-card" style="background: linear-gradient(135deg, #e8f4f8 0%, #f0fafb 100%);">
+                <h4>📈 Fiscal Impact</h4>
+                <div class="key-metric" style="background: var(--primary);">
+                    <span class="metric-value" id="fiscalSpaceResult">0.0%</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">GDP Fiscal Space Created</div>
+                </div>
+                <div class="key-metric" style="background: #2980b9; margin-top: 1rem;">
+                    <span class="metric-value" id="debtRatioResult">6.5x</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">New Debt-to-Health Ratio</div>
+                </div>
+            </div>
+
+            <div class="recommendation-card" style="background: linear-gradient(135deg, #f0e8f8 0%, #f8f0fb 100%);">
+                <h4>🎯 SDG Progress</h4>
+                <div id="sdgProgress"></div>
+                <div class="key-metric" style="background: #8e44ad; margin-top: 1rem;">
+                    <span class="metric-value" id="roiResult">0:1</span>
+                    <div style="font-size: 0.9rem; margin-top: 0.5rem;">Return on Investment</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insight-box" style="margin-top: 2rem;">
+            <strong>🤝 Negotiation Position:</strong>
+            <p id="negotiationMessage"></p>
+        </div>
+
+        <div class="warning-box" style="margin-top: 1.5rem;">
+            <strong>📋 Policy Recommendations Based on This Scenario:</strong>
+            <ul id="policyRecommendations"></ul>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 3rem;">Example Scenarios</h3>
+
+    <div class="recommendation-grid">
+        <div class="recommendation-card" onclick="loadScenario('conservative');" style="cursor: pointer;">
+            <h4>🔵 Conservative Scenario</h4>
+            <p><strong>Adoption:</strong> 40% | <strong>Budget:</strong> +2% | <strong>Debt:</strong> -10% |
+                <strong>Timeline:</strong> 7 years</p>
+            <p style="font-size: 0.9rem; color: #555;">Cautious approach, minimizes government risk</p>
+        </div>
+
+        <div class="recommendation-card" onclick="loadScenario('moderate');" style="cursor: pointer;">
+            <h4>🟢 Moderate Scenario (Recommended)</h4>
+            <p><strong>Adoption:</strong> 70% | <strong>Budget:</strong> +5% | <strong>Debt:</strong> -20% |
+                <strong>Timeline:</strong> 5 years</p>
+            <p style="font-size: 0.9rem; color: #555;">Balanced investment with strong returns</p>
+        </div>
+
+        <div class="recommendation-card" onclick="loadScenario('aggressive');" style="cursor: pointer;">
+            <h4>🟣 Aggressive Scenario</h4>
+            <p><strong>Adoption:</strong> 90% | <strong>Budget:</strong> +8% | <strong>Debt:</strong> -30% |
+                <strong>Timeline:</strong> 3 years</p>
+            <p style="font-size: 0.9rem; color: #555;">Fast transformation, maximum impact</p>
+        </div>
+    </div>
+
+    <div
+        style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #2B7A78 0%, #1a5a57 100%); color: white; border-radius: 8px;">
+        <h3 style="color: white; margin-top: 0;">💡 How This Supports Debt Renegotiation</h3>
+        <p>When Nigeria approaches IMF, World Bank, or bondholders with evidence of:</p>
+        <ol style="margin-left: 1.5rem;">
+            <li><strong>Documented efficiency gains</strong> ($2.9B in health sector waste eliminated)</li>
+            <li><strong>Structural reform commitment</strong> (measurable digital transformation)</li>
+            <li><strong>Fiscal space creation</strong> (0.2% of GDP freed up)</li>
+            <li><strong>Better debt sustainability</strong> (improved ability to service obligations)</li>
+        </ol>
+        <p><strong>Creditors respond positively because:</strong></p>
+        <ul style="margin-left: 1.5rem;">
+            <li>✅ Evidence shows government is serious about reform (not asking for handouts)</li>
+            <li>✅ Health system efficiency = more stable economy = better debt repayment capacity</li>
+            <li>✅ Digital infrastructure = transparency = reduced corruption risk</li>
+            <li>✅ Savings are measurable and auditable (third-party verification)</li>
+        </ul>
+        <p style="margin-top: 1rem; font-size: 1.1rem;">
+            <strong>Result:</strong> Nigeria negotiates debt maturity extension (10→20 years), interest rate reduction
+            (tied to health outcome KPIs), and performance-based debt relief. This is not charity—it's evidence-based
+            fiscal reform.
+        </p>
+    </div>
+</section>
